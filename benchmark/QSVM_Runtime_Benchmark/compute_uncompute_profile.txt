@@ -1,0 +1,43 @@
+         4878176 function calls (4865306 primitive calls) in 2.812 seconds
+
+   Ordered by: cumulative time
+   List reduced from 536 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        2    0.000    0.000    2.812    1.406 fidelity_quantum_kernel.py:97(evaluate)
+        2    0.000    0.000    2.808    1.404 fidelity_quantum_kernel.py:214(_get_kernel_entries)
+      4/2    0.000    0.000    2.808    1.404 primitive_job.py:69(result)
+      4/2    0.000    0.000    2.808    1.404 _base.py:428(result)
+     12/8    0.000    0.000    2.762    0.345 threading.py:323(wait)
+    48/30    0.000    0.000    2.740    0.091 {method 'acquire' of '_thread.lock' objects}
+      4/2    0.000    0.000    2.740    1.370 threading.py:1018(_bootstrap)
+      4/2    0.000    0.000    2.740    1.370 threading.py:1058(_bootstrap_inner)
+      4/2    0.000    0.000    2.740    1.370 threading.py:1001(run)
+      4/2    0.000    0.000    2.739    1.370 thread.py:70(_worker)
+      4/2    0.000    0.000    2.739    1.370 thread.py:54(run)
+        2    0.000    0.000    2.739    1.370 compute_uncompute.py:185(_call)
+        2    0.004    0.002    1.768    0.884 statevector_sampler.py:173(_run)
+      564    0.252    0.000    1.767    0.003 statevector_sampler.py:177(_run_pub)
+        1    0.000    0.000    1.457    1.457 fidelity_quantum_kernel.py:175(_get_kernel_matrix)
+        1    0.001    0.001    1.352    1.352 fidelity_quantum_kernel.py:195(_get_symmetric_kernel_matrix)
+        2    0.008    0.004    0.964    0.482 compute_uncompute.py:254(_post_process_v2)
+      564    0.001    0.000    0.867    0.002 bit_array.py:368(get_counts)
+      564    0.311    0.001    0.866    0.002 bit_array.py:191(_get_counts)
+   577536    0.303    0.000    0.485    0.000 bit_array.py:182(_bytes_to_bitstring)
+      564    0.012    0.000    0.427    0.001 statevector_sampler.py:207(_preprocess_circuit)
+      564    0.032    0.000    0.377    0.001 quantumcircuit.py:4697(remove_final_measurements)
+ 1128/564    0.006    0.000    0.352    0.001 statevector.py:47(__init__)
+      564    0.003    0.000    0.344    0.001 statevector.py:826(from_instruction)
+   577536    0.339    0.000    0.339    0.000 {built-in method numpy.fromiter}
+ 5076/564    0.032    0.000    0.332    0.001 statevector.py:973(_evolve_instruction)
+     4512    0.059    0.000    0.178    0.000 statevector.py:933(_evolve_operator)
+     4513    0.043    0.000    0.155    0.000 quantumcircuit.py:2874(append)
+     1692    0.018    0.000    0.135    0.000 _arraypad_impl.py:546(pad)
+      564    0.025    0.000    0.119    0.000 statevector_sampler.py:235(_samples_to_packed_array)
+      564    0.040    0.000    0.094    0.000 quantum_state.py:236(sample_memory)
+    10716    0.081    0.000    0.081    0.000 {built-in method numpy.array}
+      564    0.002    0.000    0.079    0.000 sampler_pub_result.py:36(join_data)
+     4512    0.006    0.000    0.077    0.000 instruction.py:442(__deepcopy__)
+    35534    0.024    0.000    0.076    0.000 fromnumeric.py:48(_wrapfunc)
+
+

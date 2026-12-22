@@ -1,0 +1,8 @@
+Counter({'pass': 147, 'split': 21, 'setup': 1})
+Paired 1x minus pi, percentage points (mean, SD, n) 3.24 3.68 7
+300 2 {'RBF': (7, 99.43), 'qiskit_states1x': (7, 53.05), 'qiskit_statespi': (7, 49.81), 'pennylane_states1x': (7, 53.05), 'pennylane_statespi': (7, 49.81), 'cirq_states1x': (7, 53.05), 'cirq_statespi': (7, 49.81)}
+Paired 1x minus pi, percentage points (mean, SD, n) 5.66 4.0 7
+500 2 {'RBF': (7, 99.26), 'qiskit_states1x': (7, 54.63), 'qiskit_statespi': (7, 48.97), 'pennylane_states1x': (7, 54.63), 'pennylane_statespi': (7, 48.97), 'cirq_states1x': (7, 54.63), 'cirq_statespi': (7, 48.97)}
+Paired 1x minus pi, percentage points (mean, SD, n) 2.95 2.73 7
+700 2 {'RBF': (7, 99.43), 'qiskit_states1x': (7, 54.19), 'qiskit_statespi': (7, 51.24), 'pennylane_states1x': (7, 54.19), 'pennylane_statespi': (7, 51.24), 'cirq_states1x': (7, 54.19), 'cirq_statespi': (7, 51.24)}
+Max error 1.6971979377444768e-12

@@ -1,0 +1,3 @@
+# Matched two-qubit ZZ simulation
+
+Run python run_matched_zz.py /path/to/mnist.npz in an environment with Qiskit, PennyLane, Cirq, NumPy, scikit-learn, pandas, SciPy and tqdm. Then run python summarize.py. This run uses the same Keras MNIST data and split procedure as the matched H+RY benchmark. The scaler and two-component PCA are fitted on the selected training examples only. The same two-repetition Qiskit-compatible ZZ feature map and exact statevector overlaps are used across frameworks. PennyLane and Cirq kernels are compared with the Qiskit reference at absolute tolerance 1e-10. The log retains predictions, elapsed times, split IDs and any errors. Timing observations are exploratory. No hardware jobs are part of the experiment.

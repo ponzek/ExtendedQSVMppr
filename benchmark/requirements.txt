@@ -1,0 +1,10 @@
+qiskit==2.6.2
+pennylane==0.45.1
+cirq-core==1.7.0
+numpy==2.5.5
+scikit-learn==1.8.0
+qiskit-machine-learning==0.9.1
+scipy
+pandas
+tqdm
+matplotlib

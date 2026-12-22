@@ -1,0 +1,16 @@
+Counter({'pass': 294, 'split': 42, 'setup': 2})
+Paired 1x minus pi, percentage points (mean, SD, n) 26.38 5.84 7
+300 4 {'RBF': (7, 99.71), 'qiskit_states1x': (7, 79.9), 'qiskit_statespi': (7, 53.52), 'pennylane_states1x': (7, 79.9), 'pennylane_statespi': (7, 53.52), 'cirq_states1x': (7, 79.9), 'cirq_statespi': (7, 53.52)}
+Paired 1x minus pi, percentage points (mean, SD, n) 24.91 5.25 7
+500 4 {'RBF': (7, 99.54), 'qiskit_states1x': (7, 80.91), 'qiskit_statespi': (7, 56.0), 'pennylane_states1x': (7, 80.91), 'pennylane_statespi': (7, 56.0), 'cirq_states1x': (7, 80.91), 'cirq_statespi': (7, 56.0)}
+Paired 1x minus pi, percentage points (mean, SD, n) 22.95 5.81 7
+700 4 {'RBF': (7, 99.52), 'qiskit_states1x': (7, 79.71), 'qiskit_statespi': (7, 56.76), 'pennylane_states1x': (7, 79.71), 'pennylane_statespi': (7, 56.76), 'cirq_states1x': (7, 79.71), 'cirq_statespi': (7, 56.76)}
+Paired 1x minus pi, percentage points (mean, SD, n) 20.29 5.4 7
+300 2 {'RBF': (7, 99.43), 'qiskit_states1x': (7, 72.76), 'qiskit_statespi': (7, 52.48), 'pennylane_states1x': (7, 72.76), 'pennylane_statespi': (7, 52.48), 'cirq_states1x': (7, 72.76), 'cirq_statespi': (7, 52.38)}
+Paired 1x minus pi, percentage points (mean, SD, n) 17.89 6.05 7
+500 2 {'RBF': (7, 99.26), 'qiskit_states1x': (7, 73.6), 'qiskit_statespi': (7, 55.71), 'pennylane_states1x': (7, 73.6), 'pennylane_statespi': (7, 55.71), 'cirq_states1x': (7, 73.54), 'cirq_statespi': (7, 55.71)}
+Paired 1x minus pi, percentage points (mean, SD, n) 17.29 2.98 7
+700 2 {'RBF': (7, 99.43), 'qiskit_states1x': (7, 72.52), 'qiskit_statespi': (7, 55.24), 'pennylane_states1x': (7, 72.52), 'pennylane_statespi': (7, 55.24), 'cirq_states1x': (7, 72.52), 'cirq_statespi': (7, 55.24)}
+Prediction mismatch ('11697db9197445f7a69455b6c20f54e0', 300, 44, 'pi')
+Prediction mismatch ('11697db9197445f7a69455b6c20f54e0', 500, 47, '1x')
+Max error 1.459943277382081e-14
