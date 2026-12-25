@@ -1,5 +1,6 @@
-"""Compare archived QSVM results with values transcribed from QSVM_R1.pdf."""
+"""Compare archived QSVM results with values transcribed from QSVM_R1_Audited.pdf."""
 import csv
+import hashlib
 import json
 import re
 import subprocess
@@ -93,7 +94,14 @@ def main():
     check("Profile train/test/shots/elapsed", (profile["size"], profile["test_size"], profile["shots"], round(profile["elapsed"], 2)), (24, 12, 1024, 2.82))
     trace = (ROOT / "QSVM_Runtime_Benchmark/compute_uncompute_profile.txt").read_text()
     check("Sampler calls", re.findall(r"^\s*(\d+) .*statevector_sampler.*_run_pub", trace, re.M), ["564"])
-    print("PASS: checked R1 values agree with the archive.")
+    for routine, seconds in [("_run_pub", 1.767), ("_preprocess_circuit", 0.427), ("get_counts", 0.867)]:
+        values = [float(line.split()[3]) for line in trace.splitlines()
+                  if line.rstrip().endswith(f"({routine})")]
+        check(f"{routine} cumulative seconds", values, [seconds])
+    figure = ROOT / "results" / "accuracy_by_size.png"
+    check("Audited Figure 1 SHA-256", hashlib.sha256(figure.read_bytes()).hexdigest(),
+          "7aa5bf3a7a621c87d7924c446d749b1e5a4993efd1fa24fc62748e60722034b8")
+    print("PASS: checked audited R1 values and Figure 1 agree with the archive.")
 
 
 if __name__ == "__main__":

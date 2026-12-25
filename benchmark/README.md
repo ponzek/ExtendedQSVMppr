@@ -1,10 +1,10 @@
 # Reproducing the controlled benchmark
 
-From the repository root, run `python benchmark/verify_results.py` to audit the saved results offline. It reads the raw JSONL logs and checks the paired CSV, reported accuracy statistics, RBF baseline and timing medians.
+From the repository root, run `python benchmark/check_manuscript.py` (includes `verify_results.py`) to audit the saved results offline. It reads the raw JSONL logs and checks the paired CSV, reported accuracy statistics, RBF baseline and timing medians.
 
 | Evidence | Source |
 |---|---|
-| Table 1 and Figure 1 | [H+RY](QSVM_Matched_Revision/) and [ZZ](QSVM_Matched_ZZ_MNIST/) logs, [paired figure](results/paired_accuracy.pdf) |
+| Table 1 and Figure 1 | [H+RY](QSVM_Matched_Revision/) and [ZZ](QSVM_Matched_ZZ_MNIST/) logs, [paired figure](results/accuracy_by_size.png) |
 | Table 2 and Figure 2 | [CPU timing](QSVM_Runtime_Benchmark/), [runtime figure](results/runtime_repeats.pdf) |
 | Additional analyses | [Kernel diagnostics](results/kernel_diagnostic.csv), [scale selection](results/selected_scales.csv), [cross-framework check](tuned/tuned_framework_results.csv) |
 | Small circuit checks | [H+RY](QSVM_HRY_Validation/), [ZZ](QSVM_ZZ_Validation/) |
@@ -43,3 +43,17 @@ Each runner imports the preprocessing function from its local 700_SVM_QSVM_Train
 ## Optional notebooks
 
 [H+RY validation](QSVM_HRY_Validation_Colab.ipynb) uses small fixed inputs. [IBM ZZ hardware check](IBM_ZZ_Hardware_Check.ipynb) is independent of the simulator results. It uses a private Colab secret and may consume IBM account resources. Review the backend and job settings before executing. Keep credentials out of version control.
+
+
+## Audited Figure 1
+
+[View Figure 1](results/accuracy_by_size.png) · [Recorded checks](results/R1_verification.md) · [Archived 700-example figure](results/paired_accuracy.pdf)
+
+Run from the repository root. The verification script uses the standard library. Plotting requires Matplotlib and pandas (tested with 3.10.8 and 2.2.3, respectively).
+
+```bash
+python benchmark/check_manuscript.py
+python benchmark/plot_accuracy_by_size.py --output regenerated.png
+```
+
+The generator reads all 63 pairs from `results/paired_accuracy.csv` relative to this directory. Omitting `--output` replaces the tracked PNG. Font and rendering differences can change its checksum across environments. Use a separate output file when comparing installations.

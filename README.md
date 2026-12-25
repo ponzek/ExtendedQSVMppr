@@ -6,7 +6,7 @@ How much does the angle multiplier change a quantum kernel classifier when the t
 
 ## Explore the Springer extension
 
-Start with [Results and figures](benchmark/06_Results_and_Figures.ipynb) for the paper's tables and plots. The numbered notebooks contain executed output from the archived runs. Each notebook reads the underlying records and recalculates its summaries. The original simulation scripts and logs are included alongside them.
+For the audited Figure 1, see the [plot generator](benchmark/plot_accuracy_by_size.py) and [verification results](benchmark/results/R1_verification.md). The earlier 700-example plot remains in the archived analysis. Start with [Results and figures](benchmark/06_Results_and_Figures.ipynb) for the paper's tables and plots. The numbered notebooks contain executed output from the archived runs. Each notebook reads the underlying records and recalculates its summaries. The original simulation scripts and logs are included alongside them.
 
 1. [Training-only preprocessing and the RBF baseline](benchmark/01_Preprocessing_and_Baseline.ipynb)
 2. [Matched H+RY kernels](benchmark/02_Matched_HRY.ipynb)
@@ -30,9 +30,9 @@ At 700 training and 300 test examples, the mean drop was **17.29 percentage poin
 | H+RY, Qiskit reference | 72.52% | 55.24% | 17.29 ± 2.98 |
 | Matched ZZ, all three frameworks | 54.19% | 51.24% | 2.95 ± 2.73 |
 
-Each line below pairs the same split across scales. Differences use unrounded scores. Test sets shared 1–16 examples across pairs of splits, so the SD describes the seven observed splits.
+Figure 1 shows 63 paired comparisons. Each thin line connects the same split at scale 1 and scale π. Circles and squares mark seven-split means. Differences use unrounded scores. Test sets shared 1–16 examples across pairs of splits, so the SD describes the seven observed splits.
 
-![Paired accuracy at both angle scales for seven Qiskit splits](benchmark/results/paired_accuracy.png)
+![Qiskit accuracy at both scales for 300, 500 and 700 training examples across three circuit configurations](benchmark/results/accuracy_by_size.png)
 
 [Per-split accuracy](benchmark/results/paired_accuracy.csv) · [All sizes and dimensions](benchmark/results/paired_summary.csv) · [Split overlap](benchmark/results/split_overlap.csv)
 
@@ -51,7 +51,7 @@ Median seconds for generating states and assembling exact kernel overlaps on one
 
 ## Reproduce the work
 
-Run `python benchmark/verify_results.py` from the repository root to check the tables against saved logs using only the Python standard library. See the [experiment guide](benchmark/README.md) for dataset checks, reruns and figure generation.
+Run `python benchmark/check_manuscript.py` from the repository root to check the tables against saved logs using only the Python standard library. See the [experiment guide](benchmark/README.md) for dataset checks, reruns and figure generation.
 
 The experiment pools the Keras MNIST partitions and uses seeds 42–48 with train/test sizes 300/150, 500/250 and 700/300. Each split fits StandardScaler and PCA on its selected training rows. H+RY uses two and four components. ZZ uses two. The [scale sweep](benchmark/results/README.md) is exploratory because it reuses previously analyzed outer splits.
 

@@ -1,10 +1,18 @@
-# R1 numerical verification
+# Audited R1 numerical verification
 
-**PASS.** The archived results agree with the checked values in Tables 1 and 2 and the supporting analyses in Sections 4.1–4.3. The script compares against values transcribed from QSVM_R1.pdf (SHA-256 `866a0b3d4ef88b8de83bf530ec7a8088de58563aef68c95b708039975451baf3`). It runs the original verifier first. This is a consistency check of [archived outputs](https://github.com/ponzek/ExtendedQSVMppr/commit/e0d04db0cfde5bfa229c67e6fc56d5edde0d6190). It does not regenerate simulations or measure new runtimes.
+**PASS.** The archived results agree with the checked values in Tables 1 and 2 and the supporting analyses in Sections 4.1–4.3. The script compares against values transcribed from QSVM_R1_Audited.pdf (SHA-256 `33f656030478cc6a80556a578d78f8e4c6574e5522f1a58f0ab4f5d8984d48d2`). It runs the original verifier first. This is a consistency check of [archived outputs](https://github.com/ponzek/ExtendedQSVMppr/commit/e0d04db0cfde5bfa229c67e6fc56d5edde0d6190). It does not regenerate simulations or measure new runtimes.
 
 From the repository root, run `python benchmark/check_manuscript.py` with Python 3.9+ and the standard library.
 
 At 700 training examples and two qubits, the mean paired accuracy drops were 17.29 percentage points for H+RY and 2.95 for ZZ. Each drop uses unrounded split accuracies. Across 2,100 prediction events, tuned H+RY made 11 errors and the default RBF model made 12. The test subsets overlap across splits.
+
+## Recorded output
+
+## Figure 1 and profiling checks
+
+The [generator](../plot_accuracy_by_size.py) reproduced the [audited PNG](accuracy_by_size.png) byte for byte using Matplotlib 3.10.8 and pandas 2.2.3. All 63 pairs were present (three circuit configurations × three sizes × seven seeds). During this audit, the 3000 × 1200 RGB pixels matched the image embedded on page 9 of the audited PDF. The automated check validates the archived PNG checksum and numerical values. It does not read the private PDF.
+
+The sampled Qiskit trace recorded 1.767 s in the sampler routine, including 0.427 s of circuit preprocessing, and 0.867 s in count extraction. These cumulative times overlap.
 
 ## Recorded output
 
@@ -70,5 +78,9 @@ train_kernel_error: 4.66e-15
 test_kernel_error: 4.88e-15
 Profile train/test/shots/elapsed: (24, 12, 1024, 2.82)
 Sampler calls: ['564']
-PASS: checked R1 values agree with the archive.
+_run_pub cumulative seconds: [1.767]
+_preprocess_circuit cumulative seconds: [0.427]
+get_counts cumulative seconds: [0.867]
+Audited Figure 1 SHA-256: 7aa5bf3a7a621c87d7924c446d749b1e5a4993efd1fa24fc62748e60722034b8
+PASS: checked audited R1 values and Figure 1 agree with the archive.
 ```
