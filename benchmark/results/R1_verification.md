@@ -1,16 +1,23 @@
-# Audited R1 numerical verification
+# Final R1 numerical verification
 
-**PASS.** The archived results agree with the checked values in Tables 1 and 2 and the supporting analyses in Sections 4.1–4.3. The script compares against values transcribed from QSVM_R1_Audited.pdf (SHA-256 `33f656030478cc6a80556a578d78f8e4c6574e5522f1a58f0ab4f5d8984d48d2`). It runs the original verifier first. This is a consistency check of [archived outputs](https://github.com/ponzek/ExtendedQSVMppr/commit/e0d04db0cfde5bfa229c67e6fc56d5edde0d6190). It does not regenerate simulations or measure new runtimes.
+**PASS.** The archived results agree with the checked values in Tables 1 and 2 and the supporting analyses in Sections 4.1–4.3 of `QSVM_R1_Final.pdf`. This check uses [archived outputs](https://github.com/ponzek/ExtendedQSVMppr/commit/e0d04db0cfde5bfa229c67e6fc56d5edde0d6190). It does not rerun simulations or measure new runtimes.
 
-From the repository root, run `python benchmark/check_manuscript.py` with Python 3.9+ and the standard library.
+## Final PDF fingerprints
+
+| Copy of QSVM_R1_Final.pdf | SHA-256 |
+| --- | --- |
+| Saved final PDF | `d2e160a2903ddf7acf740acd599711eb791b9860984f2bab30e6abcc61923f57` |
+| Direct LaTeX export before storage | `cffcb1d14afce3081bcb20c6dc4c52b2b400850974906759d3acd32547f76a7c` |
+
+The two files differ at the byte level. All 15 pages rendered identically in PyMuPDF at default resolution, and both files produced identical extracted text. All 12 numerical entries in Tables 1 and 2 were checked against the saved final PDF. These PDF checks were performed separately from the repository script. The manuscript is not included in this commit.
+
+From the repository root, run `python benchmark/check_manuscript.py` with Python 3.9+ and the standard library. This runs the original verifier and checks additional values transcribed from the manuscript.
 
 At 700 training examples and two qubits, the mean paired accuracy drops were 17.29 percentage points for H+RY and 2.95 for ZZ. Each drop uses unrounded split accuracies. Across 2,100 prediction events, tuned H+RY made 11 errors and the default RBF model made 12. The test subsets overlap across splits.
 
-## Recorded output
-
 ## Figure 1 and profiling checks
 
-The [generator](../plot_accuracy_by_size.py) reproduced the [audited PNG](accuracy_by_size.png) byte for byte using Matplotlib 3.10.8 and pandas 2.2.3. All 63 pairs were present (three circuit configurations × three sizes × seven seeds). During this audit, the 3000 × 1200 RGB pixels matched the image embedded on page 9 of the audited PDF. The automated check validates the archived PNG checksum and numerical values. It does not read the private PDF.
+The [generator](../plot_accuracy_by_size.py) reproduced the [archived PNG](accuracy_by_size.png) byte for byte using Matplotlib 3.10.8 and pandas 2.2.3. All 63 pairs were present (three circuit configurations × three sizes × seven seeds). During this audit, the 3000 × 1200 RGB pixels matched the image embedded on page 9 of the saved final PDF. The automated check validates the archived PNG checksum and numerical values. It does not read the private PDF.
 
 The sampled Qiskit trace recorded 1.767 s in the sampler routine, including 0.427 s of circuit preprocessing, and 0.867 s in count extraction. These cumulative times overlap.
 
@@ -81,6 +88,6 @@ Sampler calls: ['564']
 _run_pub cumulative seconds: [1.767]
 _preprocess_circuit cumulative seconds: [0.427]
 get_counts cumulative seconds: [0.867]
-Audited Figure 1 SHA-256: 7aa5bf3a7a621c87d7924c446d749b1e5a4993efd1fa24fc62748e60722034b8
-PASS: checked audited R1 values and Figure 1 agree with the archive.
+Final Figure 1 SHA-256: 7aa5bf3a7a621c87d7924c446d749b1e5a4993efd1fa24fc62748e60722034b8
+PASS: checked final R1 values and Figure 1 agree with the archive.
 ```

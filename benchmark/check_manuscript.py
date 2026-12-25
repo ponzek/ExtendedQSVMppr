@@ -1,4 +1,4 @@
-"""Compare archived QSVM results with values transcribed from QSVM_R1_Audited.pdf."""
+"""Compare archived QSVM results with values transcribed from QSVM_R1_Final.pdf."""
 import csv
 import hashlib
 import json
@@ -99,9 +99,9 @@ def main():
                   if line.rstrip().endswith(f"({routine})")]
         check(f"{routine} cumulative seconds", values, [seconds])
     figure = ROOT / "results" / "accuracy_by_size.png"
-    check("Audited Figure 1 SHA-256", hashlib.sha256(figure.read_bytes()).hexdigest(),
+    check("Final Figure 1 SHA-256", hashlib.sha256(figure.read_bytes()).hexdigest(),
           "7aa5bf3a7a621c87d7924c446d749b1e5a4993efd1fa24fc62748e60722034b8")
-    print("PASS: checked audited R1 values and Figure 1 agree with the archive.")
+    print("PASS: checked final R1 values and Figure 1 agree with the archive.")
 
 
 if __name__ == "__main__":
